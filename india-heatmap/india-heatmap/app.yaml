@@ -2,3 +2,5 @@ command: ['npm', 'run', 'start']
 env:
   - name: LAKEBASE_ENDPOINT
     valueFrom: postgres
+  - name: DATABRICKS_GENIE_SPACE_ID
+    value: 01f168fb512e1c8fbba41489632f1d50

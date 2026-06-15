@@ -19,6 +19,7 @@ test('smoke test - app loads and displays heatmap', async ({ page }) => {
   await expect(page.getByText('Live Lakebase source')).toBeVisible();
   await expect(page.getByText('Top hotspots')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Gap intensity' })).toBeVisible();
+  await expect(page.getByLabel('Minimum accuracy')).toBeVisible();
 });
 
 // ── Lifecycle hooks ─────────────────────────────────────────────────────────

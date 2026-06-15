@@ -104,46 +104,6 @@
         }
       }
     },
-    "genie": {
-      "name": "genie",
-      "displayName": "Genie Plugin",
-      "description": "AI/BI Genie space integration for natural language data queries",
-      "package": "@databricks/appkit",
-      "resources": {
-        "required": [
-          {
-            "type": "genie_space",
-            "alias": "Genie Space",
-            "resourceKey": "genie-space",
-            "description": "Genie Space for AI-powered data queries. Space IDs configured via plugin config.",
-            "permission": "CAN_RUN",
-            "fields": {
-              "id": {
-                "env": "DATABRICKS_GENIE_SPACE_ID",
-                "description": "Default Genie Space ID",
-                "discovery": {
-                  "type": "kind",
-                  "resourceKind": "genie_space"
-                },
-                "origin": "user"
-              },
-              "name": {
-                "description": "Genie Space display name",
-                "origin": "user"
-              }
-            }
-          }
-        ],
-        "optional": []
-      },
-      "scaffolding": {
-        "rules": {
-          "must": [
-            "After init, configure the 'spaces' map in plugin config with alias-to-Space-ID mappings"
-          ]
-        }
-      }
-    },
     "jobs": {
       "name": "jobs",
       "displayName": "Jobs Plugin",
