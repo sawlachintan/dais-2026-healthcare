@@ -1,0 +1,43 @@
+bundle:
+  name: india-heatmap
+
+variables:
+  postgres_branch:
+    description: Full Lakebase Postgres branch resource name. Obtain by running `databricks postgres list-branches {project-name}`, select the desired item from the output array and use its .name value. Requires the project resource name.
+  postgres_database:
+    description: Full Lakebase Postgres database resource name. Obtain by running `databricks postgres list-databases {branch-name}`, select the desired item from the output array and use its .name value. Requires the branch resource name.
+  postgres_project:
+    description: Full Lakebase Postgres project resource name. Obtain by running `databricks postgres list-projects`, select the desired item from the output array and use its .name value.
+
+resources:
+  apps:
+    app:
+      name: "india-heatmap"
+      description: "India heatmap from Lakebase data"
+      source_code_path: ./
+      user_api_scopes:
+        - dashboards.genie
+
+      # The resources which this app has access to.
+      resources:
+        - name: postgres
+          postgres:
+            branch: ${var.postgres_branch}
+            database: ${var.postgres_database}
+            permission: CAN_CONNECT_AND_CREATE
+        - name: genie-space
+          genie_space:
+            name: child-health
+            space_id: 01f168fb512e1c8fbba41489632f1d50
+            permission: CAN_RUN
+
+targets:
+  default:
+    default: true
+    workspace:
+      host: https://dbc-76f3d9d8-dbe7.cloud.databricks.com
+
+    variables:
+      postgres_branch: projects/dais2026/branches/production
+      postgres_database: projects/dais2026/branches/production/databases/databricks-postgres
+      postgres_project: projects/dais2026
