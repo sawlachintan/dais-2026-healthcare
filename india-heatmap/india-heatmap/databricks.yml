@@ -15,9 +15,8 @@ resources:
       name: "india-heatmap"
       description: "India heatmap from Lakebase data"
       source_code_path: ./
-      # Uncomment to enable on behalf of user API scopes. Available scopes: sql, dashboards.genie, files.files, serving.serving-endpoints
-      # user_api_scopes:
-      #   - sql
+      user_api_scopes:
+        - dashboards.genie
 
       # The resources which this app has access to.
       resources:
@@ -26,6 +25,11 @@ resources:
             branch: ${var.postgres_branch}
             database: ${var.postgres_database}
             permission: CAN_CONNECT_AND_CREATE
+        - name: genie-space
+          genie_space:
+            name: child-health
+            space_id: 01f168fb512e1c8fbba41489632f1d50
+            permission: CAN_RUN
 
 targets:
   default:
