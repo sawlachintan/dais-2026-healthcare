@@ -1,0 +1,34 @@
+bundle:
+  name: child-health-genie
+
+variables:
+  genie_space_id:
+    description: Default Genie Space ID
+  genie_space_name:
+    description: Genie Space display name
+
+resources:
+  apps:
+    app:
+      name: "child-health-genie"
+      description: "A Databricks App powered by AppKit"
+      source_code_path: ./
+      # SP route is used for Genie (server/routes/genie/sp-routes.ts); no user OAuth scopes needed.
+
+      # The resources which this app has access to.
+      resources:
+        - name: genie-space
+          genie_space:
+            name: ${var.genie_space_name}
+            space_id: ${var.genie_space_id}
+            permission: CAN_RUN
+
+targets:
+  default:
+    default: true
+    workspace:
+      host: https://dbc-76f3d9d8-dbe7.cloud.databricks.com
+
+    variables:
+      genie_space_id: 01f168fb512e1c8fbba41489632f1d50
+      genie_space_name: child-health
